@@ -1,0 +1,23 @@
+name: Voltar para uma versão antiga
+on:
+  workflow_dispatch:
+    inputs:
+      versao: {description: "Número da versão que você quer de volta (exemplo: 4)", required: true, type: string}
+permissions: {contents: write, actions: write}
+concurrency: {group: voltar}
+jobs:
+  voltar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Trazer a versão de volta e publicar
+        env: {GH_TOKEN: "${{ github.token }}", N: "${{ inputs.versao }}"}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 ferramentas/voltar.py "$N"
+          git add -A jogo
+          git commit -m "Volta para a versão $N"
+          git push origin main
+          gh workflow run publicar.yml --ref main

@@ -10,7 +10,19 @@ Qualquer mudança salva na branch `main` vai para todos os jogadores sozinha, em
 2. Aumente o número em `VERSAO` e escreva as novidades em `NOVIDADES`, no começo de `jogo/js/11-conta.js`.
 3. Salve (commit) na `main`. Acompanhe na aba **Actions**: ficou verde, está no ar.
 
-Para desfazer, abra o commit e use **Revert**.
+Se você não aumentar o número da versão, a mudança entra no ar do mesmo jeito, mas não fica guardada para voltar depois.
+
+Se um arquivo tiver erro de escrita, a publicação para (fica vermelha em **Actions**) e quem joga continua na versão anterior.
+
+## Fez besteira? Volte uma versão
+
+Cada versão fica guardada em **Releases**, com o nome `Versão 4`, `Versão 5`...
+
+1. Abra a aba **Actions**.
+2. Escolha **Voltar para uma versão antiga** e toque em **Run workflow**.
+3. Escreva só o número da versão e confirme.
+
+Em poucos minutos todos recebem o jogo daquela versão como se fosse uma atualização. O progresso de quem joga continua. Nada é apagado: dá para voltar de novo para a mais nova do mesmo jeito.
 
 ## Onde fica cada coisa
 
