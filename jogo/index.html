@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Casulo 41</title>
+<meta name="claude:search" content="Casulo 41 é um jogo de ação com vista de cima em pixel art, no estilo roguelite de tiro. O jogador controla um soldado que desce por labirintos escuros, enfrenta criaturas e chefes, abre baús, troca de armas e escolhe melhorias a cada nível. Tem história, conquistas, login com Google para guardar o progresso, base com melhorias permanentes e controles de toque para celular.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#160a18">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icones/192.png">
+<link rel="apple-touch-icon" href="icones/192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="margens"></div>
+<div id="palco">
+<canvas id="mundo"></canvas>
+<canvas id="painel"></canvas>
+<div id="tela"></div>
+<div id="avisos"></div>
+</div>
+<script src="js/00-config.js"></script>
+<script>if(FIREBASE&&!window.claude)document.write('<script src="vendor/firebase-app-compat.js"><\/script><script src="vendor/firebase-auth-compat.js"><\/script>')</script>
+<script src="js/01-base.js"></script>
+<script src="js/02-dados.js"></script>
+<script src="js/03-historia.js"></script>
+<script src="js/04-arte.js"></script>
+<script src="js/05-mundo.js"></script>
+<script src="js/06-jogo.js"></script>
+<script src="js/07-inimigos.js"></script>
+<script src="js/08-desenho.js"></script>
+<script src="js/09-telas.js"></script>
+<script src="js/11-conta.js"></script>
+<script src="js/10-principal.js"></script>
+</body>
+</html>

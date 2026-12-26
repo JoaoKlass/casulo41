@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // cada jogador so acessa o proprio progresso
+    match /jogadores/{uid}/jogos/{jogo} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && jogo in ['jogo1', 'jogo2', 'jogo3']
+        && request.resource.data.keys().hasOnly(['n', 'when', 'lvl', 'json'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 300000;
+    }
+  }
+}
